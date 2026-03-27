@@ -1,0 +1,60 @@
+{
+  "name": "@genart-dev/projection",
+  "version": "0.1.0",
+  "description": "Camera projection math for genart.dev — 3D-to-2D projection, frustum culling, depth sorting, camera presets",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "license": "MIT",
+  "author": {
+    "name": "genart.dev",
+    "email": "support@genart.dev",
+    "url": "https://genart.dev"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/genart-dev/projection.git"
+  },
+  "homepage": "https://genart.dev",
+  "keywords": [
+    "genart",
+    "generative-art",
+    "projection",
+    "camera",
+    "3d",
+    "perspective",
+    "matrix"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsup",
+    "postbuild": "node -e \"const fs=require('fs'); const f='dist/index.d.ts'; if(!fs.existsSync(f)){console.error('ERROR: '+f+' missing — publish would break downstream builds'); process.exit(1)} console.log('Verified: DTS files present')\"",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "clean": "rm -rf dist",
+    "prepublishOnly": "pnpm build"
+  },
+  "devDependencies": {
+    "tsup": "^8.3.6",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.5"
+  }
+}
