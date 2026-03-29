@@ -1,3 +1,8 @@
 node_modules/
 dist/
 *.tsbuildinfo
+
+# Wrong package manager lockfiles (this is a pnpm project)
+.yarn/
+yarn.lock
+package-lock.json
